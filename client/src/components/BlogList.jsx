@@ -1,35 +1,63 @@
-import React, { useState } from 'react'
-import { blog_data, blogCategories } from '../assets/assets'
-import { motion } from "motion/react"
+import React, { useEffect, useState } from 'react'
+import { blogCategories, blog_data } from '../assets/assets'
 import BlogCard from './BlogCard'
+import { sendApiRequest } from '../../services/api'
 
 
 
 const BlogList = () => {
 
-    const [menu, setMenu] = useState("All")
+    const [menu, setMenu] = useState("Overview")
+      const [loading, setLoading] = useState(true);
+        const [blogs, setBlogs] = useState([]);
+
+
+
+
+const fetchBlogs = () => {
+    setLoading(true);
+    sendApiRequest("GET", "/blog/")
+      .then(res => {
+        if (res.success && Array.isArray(res.blogs)) {
+          setBlogs(res.blogs);
+        } else {
+          setBlogs([]);
+        }
+      })
+      .catch(() => setBlogs([]))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchBlogs();
+  }, []);
 
   return (
     <div>
         <div className='flex justify-center gap-4 sm:gap-8 my-10 relative'>
-            {blogCategories.map((item)=>(
+             <div className="flex justify-end gap-2 space-x-6 overflow-x-auto items-center">
+            {/* {blogCategories.map((item)=>(
                 <div key={item} className='relative'>
                     <button onClick={()=> setMenu(item)}
-                        className={`cursor-pointer text-gray-500 ${menu === item && 'text-white px-4 pt-0.5'}`}>
+                        className={`py-4 text-md font-light transition-colors duration-200 ${
+                            menu === item
+                            ? "text-gray-900  border-gray-800"
+                            : "text-gray-500 hover:text-gray-900"
+                            }`}>
                         {item}
 
-                        {menu === item && ( 
-                        <motion.div layoutId='underline'
-                        transition={{type: 'spring', stiffness: 500, damping: 30}}
-                        className='absolute left-0 right-0 top-0 h-7 -z-1 bg-primary rounded-full'></motion.div>
-                        )}
                     </button>
                 </div>
-            ))}
+            ))} */}
+
+            </div>
         </div>
               {/* ----blog card----- */}
-        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8 mb-24 mx-8 sm:mx-16 xl:mx-40'>
-               {blog_data.filter((blog)=> menu === "All" ? true : blog.category === menu).map((blog)=> <BlogCard key={blog._id} blog={blog}/> )}
+               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24 mx-auto max-w-[85rem] px-6'> 
+                {blogs.slice().reverse().map((blog) => (
+          <BlogCard key={blog._id} blog={blog} />
+        ))}
+               {/* {blogs.filter((blog)=> menu === "Overview" ? true : blog.tags === menu).reverse().map((blog)=> <BlogCard key={blog._id} blog={blog}/> )} */}
         </div>
     </div>
   )

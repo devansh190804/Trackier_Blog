@@ -58,7 +58,16 @@ export const assets = {
     dashboard_icon_3,
     dashboard_icon_4,
 }
-export const blogCategories = ['All', 'Frontend', 'Backend','AI/ML', 'DevOps']
+//export const blogCategories = ['All', 'Frontend', 'Backend','AI/ML', 'DevOps']
+export const blogCategories = [
+    "Overview",
+    "Frontend",
+    "Backend",
+    "AI/ML",
+    "DevOps",
+    "Security",
+    "Product Updates",
+  ];
 
 export const blog_data = [
     {

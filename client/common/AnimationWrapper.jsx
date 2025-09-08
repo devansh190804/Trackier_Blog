@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const AnimationWrapper = ({ children, keyValue, initial ={ opacity: 0}, animate ={ opacity: 1}, transition={ duration: 1}, className }) => {
   return (
-    <motion.div
+    <AnimatePresence>
+      <motion.div
         key={keyValue}
         initial={initial}
         animate={animate}
@@ -11,7 +12,8 @@ const AnimationWrapper = ({ children, keyValue, initial ={ opacity: 0}, animate 
         className={className}
     >
         { children }
-    </motion.div>
+      </motion.div>
+    </AnimatePresence>  
   )
 }
 
